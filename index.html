@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>4 Meses</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Arial', sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #ff9a9e 0%, #fad0c4 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: flex-start; /* Alterado para permitir scroll */
+            overflow-x: hidden;
+            padding: 20px;
+        }
+        
+        .container {
+            width: 100%;
+            max-width: 800px;
+            padding: 20px;
+            text-align: center;
+        }
+        
+        .password-screen {
+            background-color: rgba(255, 255, 255, 0.9);
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            transition: all 0.5s ease;
+            margin-top: 50px;
+        }
+        
+        .password-screen h1 {
+            color: #fc80ca; /* Corrigido o erro de cor (tinha ##) */
+            margin-bottom: 20px;
+            font-size: 2.5rem;
+        }
+        
+        .password-screen p {
+            color: #555;
+            margin-bottom: 30px;
+            font-size: 1.2rem;
+        }
+        
+        .password-input {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 20px;
+        }
+        
+        .password-input input {
+            padding: 12px 20px;
+            font-size: 1.2rem;
+            border: 2px solid #ff6b6b;
+            border-radius: 50px;
+            width: 70%;
+            outline: none;
+            text-align: center;
+        }
+        
+        .password-input button {
+            background-color: #ff6b6b;
+            color: white;
+            border: none;
+            border-radius: 50px;
+            padding: 12px 25px;
+            margin-left: 10px;
+            cursor: pointer;
+            font-size: 1.1rem;
+            transition: background-color 0.3s;
+        }
+        
+        .password-input button:hover {
+            background-color: #ff5252;
+        }
+        
+        .error-message {
+            color: #ff5252;
+            margin-top: 10px;
+            display: none;
+        }
+        
+        /* Tela de celebração */
+        .celebration-screen {
+            display: none;
+            opacity: 0;
+            transition: opacity 1s ease;
+            margin-top: 20px;
+            margin-bottom: 50px;
+        }
+        
+        .hearts-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1; /* Reduzido para permitir scroll */
+            overflow: hidden;
+        }
+        
+        .heart {
+            position: absolute;
+            width: 20px;
+            height: 20px;
+            background: #ff6b6b;
+            transform: rotate(45deg);
+            opacity: 0.7;
+        }
+        
+        .heart:before, .heart:after {
+            content: '';
+            width: 20px;
+            height: 20px;
+            background: #ff6b6b;
+            border-radius: 50%;
+            position: absolute;
+        }
+        
+        .heart:before {
+            top: -10px;
+            left: 0;
+        }
+        
+        .heart:after {
+            top: 0;
+            left: -10px;
+        }
+        
+        .celebration-content {
+            background-color: rgba(255, 255, 255, 0.95);
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            position: relative;
+            z-index: 2;
+        }
+        
+        .celebration-title {
+            color: #ff6b6b;
+            font-size: 2.8rem;
+            margin-bottom: 20px;
+            animation: pulse 2s infinite;
+        }
+        
+        .image-container {
+            margin: 30px 0;
+            position: relative;
+        }
+        
+        .image-container img {
+            max-width: 100%;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .download-btn {
+            display: inline-block;
+            background-color: #fc80ca;
+            color: white;
+            text-decoration: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            margin-top: 15px;
+            font-weight: bold;
+            transition: background-color 0.3s;
+        }
+        
+        .download-btn:hover {
+            background-color: #ff6b6b;
+        }
+        
+        .message {
+            color: #555;
+            font-size: 1.3rem;
+            line-height: 1.6;
+            margin-bottom: 25px;
+            text-align: left;
+        }
+        
+        .spotify-gift {
+            margin-top: 30px;
+        }
+        
+        .spotify-link {
+            display: inline-block;
+            background-color: #1DB954;
+            color: white;
+            text-decoration: none;
+            padding: 15px 30px;
+            border-radius: 50px;
+            font-size: 1.2rem;
+            font-weight: bold;
+            transition: transform 0.3s, background-color 0.3s;
+        }
+        
+        .spotify-link:hover {
+            background-color: #1ed760;
+            transform: scale(1.05);
+        }
+        
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+        
+        @keyframes float {
+            0% { transform: translateY(0) rotate(0deg); opacity: 0.7; }
+            100% { transform: translateY(-100vh) rotate(360deg); opacity: 0; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Tela de senha -->
+        <div class="password-screen" id="passwordScreen">
+            <h1>🔒 Acesso Restrito para Karina</h1>
+            <p>Digite a senha especial para continuar:</p>
+            <div class="password-input">
+                <input type="password" id="passwordInput" placeholder="Digite a senha...">
+                <button id="submitPassword">Acessar</button>
+            </div>
+            <p class="error-message" id="errorMessage">errrouuuu(faustão. Ei, talvez seja só números... </p>
+        </div>
+        
+        <!-- Tela de celebração -->
+        <div class="celebration-screen" id="celebrationScreen">
+            <div class="hearts-container" id="heartsContainer"></div>
+            <div class="celebration-content">
+                <h1 class="celebration-title">🎉 4 Meses de NAMORO! 🎉</h1>
+                
+                <div class="image-container">
+                    <img src="montagem.png" alt="Celebração de amor" id="celebrationImage">
+                    <br>
+                    <a href="#" class="download-btn" id="downloadBtn">📥 Baxa agui a Foto</a>
+                </div>
+                
+                <div class="message">
+                    <h2>Minha dama,</h2>Nesses 4 meses ao teu lado, foram os primeiros e mais intensos momentos que já vivi com alguém. Mor, cada minuto conversando contigo, cada bobagem, risada que a gente consegue fazer juntas, conectadas/gêmeas, a gema e a clara KKKKKKKKK <br> tudo isso fez desse tempo especial demais, moor. Cê faz meus dias brilharem, terem sentido, terem cor, terem vida (antes era bem monótonoKK)  é de um jeito que eu nunca imaginei ser possível.
+<br>
+Às vezes paro e penso 🤔💭 como tive tanta sorte de encontrar você? O mundo é tão grande, é louco pensar isso🤯 E viver tudo isso e muito mais com você? Meu coração fica pixixito diante do que sinto. Certeza que tudo vai ser ainda melhor quando estivermos na nossa casinha, só eu e você, MOR. 
+                    <h3> Eiii, TE AMOOO</h3>
+                    <p>Com todo o meu amor para o meu momo,</p>
+                    <p style="font-weight: bold; margin-top: 10px;">Mili da Karina</p>
+                </div>
+                
+                <div class="spotify-gift">
+                    <p>eii preparei uma playlist para nós:</p>
+                    <a href="https://open.spotify.com/playlist/66dNWu4gNY9zIvC0QhffWc?si=RDsuDNJURPCa7QXz-opfug&pt=bf25a14b4655e7a5cc65b86325ff6113&pi=jQ42ObaHQg2AC" class="spotify-link" target="_blank">🎵Playlist de namoradas oficial🎵</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Senha correta
+        const CORRECT_PASSWORD = "2605";
+        
+        // Elementos DOM
+        const passwordScreen = document.getElementById('passwordScreen');
+        const celebrationScreen = document.getElementById('celebrationScreen');
+        const passwordInput = document.getElementById('passwordInput');
+        const submitPassword = document.getElementById('submitPassword');
+        const errorMessage = document.getElementById('errorMessage');
+        const heartsContainer = document.getElementById('heartsContainer');
+        const downloadBtn = document.getElementById('downloadBtn');
+        const celebrationImage = document.getElementById('celebrationImage');
+        
+        // Função para verificar a senha
+        function checkPassword() {
+            const enteredPassword = passwordInput.value.trim();
+            
+            if (enteredPassword === CORRECT_PASSWORD) {
+                // Senha correta - mostrar celebração
+                passwordScreen.style.display = 'none';
+                celebrationScreen.style.display = 'block';
+                
+                // Animação de fade in
+                setTimeout(() => {
+                    celebrationScreen.style.opacity = '1';
+                }, 100);
+                
+                // Iniciar efeito de corações
+                createHearts();
+                
+            } else {
+                // Senha incorreta - mostrar erro
+                errorMessage.style.display = 'block';
+                passwordInput.value = '';
+                passwordInput.focus();
+            }
+        }
+        
+        // Função para baixar a imagem
+        function downloadImage() {
+            // Criar um link temporário para download
+            const link = document.createElement('a');
+            link.href = celebrationImage.src;
+            link.download = 'nossa-foto-4-meses.jpg';
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+        }
+        
+        // Event listener para o botão de enviar senha
+        submitPassword.addEventListener('click', checkPassword);
+        
+        // Event listener para pressionar Enter no campo de senha
+        passwordInput.addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                checkPassword();
+            }
+        });
+        
+        // Event listener para o botão de download
+        downloadBtn.addEventListener('click', downloadImage);
+        
+        // Função para criar corações animados
+        function createHearts() {
+            // Criar vários corações
+            for (let i = 0; i < 50; i++) {
+                setTimeout(() => {
+                    const heart = document.createElement('div');
+                    heart.classList.add('heart');
+                    
+                    // Tamanho aleatório
+                    const size = Math.random() * 20 + 10;
+                    heart.style.width = `${size}px`;
+                    heart.style.height = `${size}px`;
+                    
+                    // Posição inicial aleatória
+                    heart.style.left = `${Math.random() * 100}vw`;
+                    heart.style.top = `${Math.random() * 100 + 100}vh`;
+                    
+                    // Cor aleatória (tons de vermelho/rosa)
+                    const hue = Math.random() * 20 + 340; // Entre 340 e 360 (tons de vermelho/rosa)
+                    heart.style.background = `hsl(${hue}, 100%, 70%)`;
+                    heart.style.opacity = Math.random() * 0.5 + 0.3;
+                    
+                    // Adicionar ao container
+                    heartsContainer.appendChild(heart);
+                    
+                    // Animação
+                    const animationDuration = Math.random() * 5 + 5; // Entre 5 e 10 segundos
+                    heart.style.animation = `float ${animationDuration}s linear forwards`;
+                    
+                    // Remover após a animação
+                    setTimeout(() => {
+                        heart.remove();
+                    }, animationDuration * 1000);
+                    
+                }, i * 200); // Espaçar a criação dos corações
+            }
+            
+            // Continuar criando corações periodicamente
+            setInterval(() => {
+                const heart = document.createElement('div');
+                heart.classList.add('heart');
+                
+                const size = Math.random() * 20 + 10;
+                heart.style.width = `${size}px`;
+                heart.style.height = `${size}px`;
+                
+                heart.style.left = `${Math.random() * 100}vw`;
+                heart.style.top = `${Math.random() * 100 + 100}vh`;
+                
+                const hue = Math.random() * 20 + 340;
+                heart.style.background = `hsl(${hue}, 100%, 70%)`;
+                heart.style.opacity = Math.random() * 0.5 + 0.3;
+                
+                heartsContainer.appendChild(heart);
+                
+                const animationDuration = Math.random() * 5 + 5;
+                heart.style.animation = `float ${animationDuration}s linear forwards`;
+                
+                setTimeout(() => {
+                    if (heart.parentNode) {
+                        heart.remove();
+                    }
+                }, animationDuration * 1000);
+            }, 500); // Criar um novo coração a cada 500ms
+        }
+        
+        // Focar no campo de senha ao carregar a página
+        window.onload = function() {
+            passwordInput.focus();
+        };
+    </script>
+</body>
+</html>
